@@ -1,6 +1,5 @@
 import pathlib
 
-import pkg_resources
 from setuptools import setup, find_packages
 
 PKG_NAME = "uvd"
@@ -14,10 +13,11 @@ def _read_file(fname):
 
 def _read_install_requires():
     with pathlib.Path("requirements.txt").open() as fp:
-        main = [
-            str(requirement) for requirement in pkg_resources.parse_requirements(fp)
+        return [
+            line.strip()
+            for line in fp
+            if line.strip() and not line.startswith("#")
         ]
-    return main
 
 
 setup(
@@ -39,7 +39,7 @@ setup(
         ]
     },
     install_requires=_read_install_requires(),
-    python_requires="==3.9.*",
+    python_requires=">=3.9",
     classifiers=[
         "Development Status :: 3 - Alpha",
         "Topic :: Scientific/Engineering :: Artificial Intelligence",

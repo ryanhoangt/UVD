@@ -23,7 +23,7 @@ https://github.com/zcczhang/UVD/assets/52727818/5555b99a-76eb-4d76-966f-787af763
 
 - Follow the [instruction](https://github.com/openai/mujoco-py#install-mujoco) for installing `mujuco-py` and install the following apt packages if using Ubuntu:
 ```commandline
-sudo apt install -y libosmesa6-dev libgl1-mesa-glx libglfw3 patchelf
+sudo apt install -y libosmesa6-dev libglfw3 patchelf libgl1 libglx-mesa0
 ```
 - create conda env with Python==3.9
 ```commandline
