@@ -1,7 +1,7 @@
 wheel==0.38.4
 setuptools==65.5.0
-torch<2.1,>=2.0
-torchvision==0.15.2
+torch==2.2.2
+torchvision==0.17.2
 cython<3
 dm_control==1.0.11
 einops==0.6.0
