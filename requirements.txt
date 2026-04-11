@@ -16,5 +16,5 @@ shimmy==0.2.0
 wandb==0.14.0
 termcolor
 decord==0.6.0
-gradio==3.48.0
+gradio>=4.0.0
 allenact@git+https://github.com/allenai/allenact.git@usd#egg=allenact&subdirectory=allenact

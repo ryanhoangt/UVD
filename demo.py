@@ -12,20 +12,16 @@ def proc_video(video, preprocessor_name):
         return_indices=True,
     )
     subgoals = frame_original_res[indices]
-    return gr.Gallery(
-        value=[(img, f"No. {i+1} subgoal") for i, img in enumerate(subgoals)]
-    )
+    return [(img, f"No. {i+1} subgoal") for i, img in enumerate(subgoals)]
 
 
 with gr.Blocks() as demo:
     with gr.Row():
-        input_video = gr.Video(height=224, width=224, scale=3)
+        input_video = gr.Video(height=224, scale=3)
         preprocessor_name = gr.Dropdown(
             ["VIP", "R3M", "LIV", "CLIP", "DINO-v2", "VC-1", "ResNet"],
             label="Preprocessor",
             value="VIP",
-            height=224,
-            width=56,
             scale=1,
         )
         output = gr.Gallery(label="UVD SubGoals", height=224, preview=True, scale=4)
